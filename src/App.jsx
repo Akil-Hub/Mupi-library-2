@@ -1,4 +1,8 @@
-import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Navigate,
+} from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import { MainLayout } from "./components/Layout/MainLayout";
 import BookManagement from "./pages/BookManagement";
@@ -7,21 +11,26 @@ import AddDepartment from "./pages/AddDepartment";
 import { AddSemester } from "./pages/AddSemester";
 import StudentManagement from "./pages/StudentManagement";
 import Profile from "./pages/Profile";
-
+import { AddBookDialog } from "./pages/AddBookDialog";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <MainLayout />, 
+    element: <MainLayout />,
     children: [
       {
-        index: true, 
+        index: true,
         element: <Dashboard />,
       },
       {
         path: "/books",
         element: <BookManagement />,
       },
+      {
+        path: "/books/add",
+        element: <AddBookDialog />,
+      },
+
       {
         path: "/issue",
         element: <IssueReturn />,
@@ -36,22 +45,22 @@ const router = createBrowserRouter([
       // },
       {
         path: "/categories/department",
-        element: <AddDepartment/>,
+        element: <AddDepartment />,
       },
       {
         path: "/categories/semester",
-        element: <AddSemester/>,
+        element: <AddSemester />,
       },
       {
         path: "/students",
-        element: <StudentManagement/>,
+        element: <StudentManagement />,
       },
       {
         path: "/profile",
         element: <Profile />,
       },
       {
-        path: "/*", 
+        path: "/*",
         element: <Navigate to="/" />,
       },
     ],

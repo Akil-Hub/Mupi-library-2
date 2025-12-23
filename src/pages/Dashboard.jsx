@@ -72,10 +72,10 @@ export default function Dashboard() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Bar Chart */}
-        <DashbordBarChart></DashbordBarChart>
+        {/* <DashbordBarChart></DashbordBarChart> */}
 
         {/* Pie Chart */}
-        <DashboardPyChart></DashboardPyChart>
+        {/* <DashboardPyChart></DashboardPyChart> */}
       </div>
 
       {/* Books Table */}

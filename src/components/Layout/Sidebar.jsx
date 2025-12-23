@@ -15,7 +15,20 @@ import MupiImage from "../../assets/মুন্সীগঞ্জ_পলিট�
 // 1. Fixed: lowercase 'children', added quotes to "Categories"
 const menuItems = [
   { path: "/", label: "Dashboards", icon: MdDashboard },
-  { path: "/books", label: "Book Management", icon: MdBook },
+
+
+  {  label: "Book Management",
+     icon: MdBook,
+
+    // Add book path 
+       children: [
+
+      { path: "/books", label: "Current Books" },
+      { path: "/books/add", label: "Add New Book" },
+    ],
+
+
+   },
   { path: "/issue", label: "Issue & Return", icon: MdAssignmentReturn },
   {
     label: "Categories", // Fixed: Added quotes
@@ -32,6 +45,10 @@ const menuItems = [
 
 export function Sidebar() {
   const [isCategoryOpen, setIsCategoryOpen] = useState(true);
+
+
+  const [isBookManagementOpen, setIsBookManagementOpen] = useState(true);
+
   const location = useLocation();
 
   return (
@@ -52,6 +69,7 @@ export function Sidebar() {
         <div className="space-y-2">
           {menuItems.map((item, index) => {
             const hasChildren = !!item.children;
+
 
             if (hasChildren) {
               return (
@@ -102,6 +120,64 @@ export function Sidebar() {
                 </div>
               );
             }
+
+            // Add book 
+            
+            if (hasChildren) {
+              return (
+                <div key={index} className="flex flex-col">
+                  {/* Book Management Header Button */}
+                  <button
+                    onClick={() => setIsCategoryOpen(!isBookManagementOpen)}
+                    className={`flex items-center justify-between p-3 rounded-lg transition-all duration-200 ${
+                      isBookManagementOpen
+                        ? "bg-[#003f5c] text-white"
+                        : "text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <item.icon className="text-xl" />
+                      <span className="font-medium">{item.label}</span>
+                    </div>
+                    <MdExpandMore
+                      className={`text-xl transition-transform ${
+                        isBookManagementOpen ? "" : "-rotate-90"
+                      }`}
+                    />
+                  </button>
+
+                  {/* Sub-menu Items */}
+                  {isBookManagementOpen && (
+                    <div className="mt-2 ml-2 p-2 border border-slate-100 rounded-lg space-y-1 shadow-sm">
+                      {item.children.map((child) => (
+                        <NavLink
+                          key={child.path}
+                          to={child.path}
+                          className={({ isActive }) => `
+                            flex items-center gap-3 p-3 rounded-md text-sm font-medium transition-colors
+                            ${
+                              isActive
+                                ? "bg-[#98e1ff] text-[#003f5c]"
+                                : "text-slate-600 hover:bg-slate-50"
+                            }
+                          `}
+                        >
+                          {/* Indicator Dot */}
+                          <span className="w-1.5 h-1.5 bg-black rounded-full" />
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+
+            // Add book End
+
+
+
 
             // Regular Menu Items
             return (

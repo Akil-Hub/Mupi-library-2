@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { AddBookDialog } from "./AddBookDialog";
 
 // Demo Data
 const INITIAL_BOOKS = [
@@ -206,6 +207,7 @@ const BookManagement = () => {
   const [books, setBooks] = useState(INITIAL_BOOKS);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [dialogOpen, setDialogOpen] = useState(false); // Added book dialog
   const itemsPerPage = 10;
 
   // search
@@ -217,7 +219,7 @@ const BookManagement = () => {
     );
   }, [books, searchQuery]);
 
-  // Pagination 
+  // Pagination
   const totalPages = Math.ceil(filteredBooks.length / itemsPerPage);
   const paginatedBooks = filteredBooks.slice(
     (currentPage - 1) * itemsPerPage,
@@ -225,8 +227,8 @@ const BookManagement = () => {
   );
 
   return (
-      <div className="p-6 space-y-6 bg-slate-50 min-h-screen">
-          <h2 className="font-semibold text-xl">Book Management</h2>
+    <div className="p-6 space-y-6 bg-slate-50 min-h-screen">
+      <h2 className="font-semibold text-xl">Book Management</h2>
       {/* Header Actions */}
       <div className="flex justify-between items-center gap-4">
         <div className="relative w-full max-w-sm">
@@ -241,7 +243,10 @@ const BookManagement = () => {
             }}
           />
         </div>
-        <Button className="bg-[#003f5c] hover:bg-[#002d42] text-white py-5">
+        <Button
+          className="bg-[#003f5c] hover:bg-[#002d42] text-white py-5"
+          onClick={() => setDialogOpen(true)} // ✅ ADDED
+        >
           Add Book <Plus className="ml-2 h-4 w-4" />
         </Button>
       </div>
@@ -250,7 +255,7 @@ const BookManagement = () => {
       <div className="border rounded-lg bg-white overflow-hidden shadow-sm space-y-4">
         <Table>
           <TableHeader className="bg-[#e2e8f0]">
-            <TableRow className={'text-lg'}>
+            <TableRow className={"text-lg"}>
               <TableHead className="font-bold text-slate-700 py-3">
                 Book Title
               </TableHead>
@@ -334,6 +339,9 @@ const BookManagement = () => {
           </Button>
         </div>
       </div>
+
+      {/* AddBookDialog  */}
+      <AddBookDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </div>
   );
 };
